@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Bancário</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <div class="login-panel">
+      <div class="login-brand">
+        <div class="brand-icon">🏦</div>
+        <div>
+          <h1>BankDash</h1>
+          <p>Faça login para acessar seu painel financeiro.</p>
+        </div>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label>E-mail<input type="email" id="loginEmail" placeholder="usuario@banco.com" required /></label>
+        <label>Senha<input type="password" id="loginPassword" placeholder="123456" required /></label>
+        <button class="primary" type="submit">Entrar</button>
+      </form>
+      <p class="login-help">Use <strong>usuario@banco.com</strong> / <strong>123456</strong></p>
+    </div>
+  </div>
+
+  <div class="dashboard-shell hidden" id="dashboardShell">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">🏦</div>
+          <div>
+            <strong>BankDash</strong>
+            <span>Dashboard Bancário</span>
+          </div>
+        </div>
+        <nav class="menu" aria-label="Menu principal">
+          <button class="menu-item active" data-panel="home">Início</button>
+          <button class="menu-item" data-panel="cards">Cartões</button>
+          <button class="menu-item" data-panel="statement">Extrato</button>
+          <button class="menu-item" data-panel="notifications">Notificações</button>
+          <button class="menu-item" data-panel="profile">Perfil</button>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <section class="page home active" id="panel-home">
+          <header class="page-header">
+            <div>
+              <p class="welcome">Olá, <span id="userNameHeader">Carlos Eduardo</span></p>
+              <h1>Bem-vindo de volta</h1>
+            </div>
+            <button class="toggle-visibility" id="toggleVisibility" aria-label="Ocultar valores">👁️</button>
+          </header>
+
+          <section class="summary-card dashboard-summary">
+            <div>
+              <span>Saldo Total Disponível</span>
+              <h2 id="totalBalance">R$3.500,00</h2>
+              <small>Limite total: <span id="totalLimit">R$10.000,00</span></small>
+            </div>
+            <div class="summary-stats">
+              <div class="stat-block">
+                <span>Limite utilizado</span>
+                <strong>35%</strong>
+              </div>
+              <div class="stat-block">
+                <span>Despesas mês</span>
+                <strong>R$6.500,00</strong>
+              </div>
+            </div>
+          </section>
+
+          <div class="card-grid" id="homeCards"></div>
+
+          <section class="transactions-panel">
+            <div class="panel-header">
+              <h2>Transações Recentes</h2>
+            </div>
+            <ul class="transaction-list" id="recentTransactions"></ul>
+          </section>
+
+          <section class="graph-row">
+            <article class="card chart-card">
+              <div class="chart-title">
+                <h3>Gastos nos últimos 5 meses</h3>
+              </div>
+              <canvas id="spendingChart" width="760" height="260"></canvas>
+            </article>
+            <article class="card chart-card">
+              <div class="chart-title">
+                <h3>Gastos por categoria</h3>
+              </div>
+              <canvas id="categoryChart" width="760" height="260"></canvas>
+            </article>
+          </section>
+        </section>
+
+        <section class="page cards" id="panel-cards">
+          <div class="page-header">
+            <div>
+              <p>Meus Cartões</p>
+              <h1>Gerencie todos os seus cartões em um só lugar</h1>
+            </div>
+          </div>
+
+          <div class="card-grid" id="cardsPage"></div>
+        </section>
+
+        <section class="page statement" id="panel-statement">
+          <div class="page-header">
+            <div>
+              <p>Extrato Completo</p>
+              <h1>Acompanhe todas as suas movimentações</h1>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary-block red">
+              <span>Despesas</span>
+              <strong>-R$6.500,00</strong>
+            </div>
+            <div class="summary-block blue">
+              <span>Saldo</span>
+              <strong>R$3.500,00</strong>
+            </div>
+          </div>
+
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar por nome, categoria ou cartão..." />
+            <button id="clearSearch" type="button">Limpar</button>
+          </div>
+
+          <section class="transactions-panel">
+            <ul class="transaction-list" id="statementTransactions"></ul>
+          </section>
+        </section>
+
+        <section class="page notifications" id="panel-notifications">
+          <div class="page-header">
+            <div>
+              <p>Notificações</p>
+              <h1>Fique sempre atualizado</h1>
+            </div>
+            <button class="primary" id="markNotificationsRead" type="button">Marcar todas como lidas</button>
+          </div>
+
+          <ul class="notification-list" id="notificationList"></ul>
+        </section>
+
+        <section class="page profile" id="panel-profile">
+          <div class="page-header">
+            <div>
+              <p>Meu Perfil</p>
+              <h1>Gerencie suas informações e preferências</h1>
+            </div>
+            <button class="danger" id="logoutButton" type="button">Sair da Conta</button>
+          </div>
+
+          <section class="profile-card">
+            <div class="profile-info">
+              <div class="profile-icon">👤</div>
+              <div>
+                <h2 id="profileNameHeader">Carlos Eduardo</h2>
+                <p>Cliente desde 2024</p>
+              </div>
+            </div>
+
+            <form class="profile-form" id="profileForm">
+              <label>Nome Completo<input id="profileName" type="text" /></label>
+              <label>E-mail<input id="profileEmail" type="email" /></label>
+              <label>CPF<input id="profileCPF" type="text" /></label>
+              <label>Telefone<input id="profilePhone" type="text" /></label>
+              <label>Endereço<input id="profileAddress" type="text" /></label>
+              <button class="primary" type="submit">Salvar Alterações</button>
+            </form>
+          </section>
+
+          <section class="settings-panel">
+            <div class="setting-row">
+              <span>Notificações de Compras</span>
+              <label class="switch"><input id="togglePurchaseAlerts" type="checkbox" /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <span>Alertas de Limite</span>
+              <label class="switch"><input id="toggleLimitAlerts" type="checkbox" /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <span>Promoções e Ofertas</span>
+              <label class="switch"><input id="togglePromotions" type="checkbox" /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <span>Lembretes de Vencimento</span>
+              <label class="switch"><input id="toggleDueReminders" type="checkbox" /><span class="slider"></span></label>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
